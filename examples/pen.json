@@ -1,0 +1,36 @@
+{
+  "title": "Why doesn't your pen leak?",
+  "format": "9:16",
+  "look": "night",
+  "object": [
+    { "id": "barrel", "shape": "pipe", "size": [0.62, 0.12, 10], "at": [0, 7.4, 0], "color": "orange" },
+    { "id": "cap", "shape": "cylinder", "size": [0.62, 0.5, 0.7], "at": [0, 12.75, 0], "color": "black" },
+    { "id": "refill", "shape": "pipe", "size": [0.3, 0.06, 9], "at": [0, 7.1, 0], "color": "cream" },
+    { "id": "ink", "shape": "cylinder", "size": [0.235, 0.235, 6.6], "at": [0, 5.9, 0], "color": "blue", "finish": "liquid" },
+    { "id": "tip", "shape": "turned", "color": "gold", "finish": "metal", "at": [0, 0, 0],
+      "points": [[0.13, 0.17], [0.27, 0.2], [0.6, 1.5], [0.6, 2.4], [0.24, 2.4], [0.24, 1.7], [0.1, 1.2], [0.1, 0.62], [0.235, 0.5], [0.245, 0.33], [0.13, 0.17]] },
+    { "id": "feed", "shape": "turned", "color": "blue", "finish": "liquid", "at": [0, 0, 0],
+      "points": [[0, 0.52], [0.21, 0.52], [0.095, 0.64], [0.095, 1.2], [0.235, 1.7], [0.235, 2.6], [0, 2.6], [0, 0.52]] },
+    { "id": "ball", "shape": "sphere", "size": [0.225], "at": [0, 0.3, 0], "color": "steel", "finish": "metal" },
+    { "id": "paper", "shape": "box", "size": [16, 0.06, 12], "at": [0, 0.035, 0], "color": "white", "finish": "paper", "round": 0.01 }
+  ],
+  "beats": [
+    { "say": "There is a tiny metal ball at the end of this pen.",
+      "cam": { "az": 35, "el": 14, "dist": 26, "look": [0, 6, 0], "orbit": 6 } },
+    { "say": "Take it apart and there is not much inside. A shell, a tube of thick ink, and a metal tip.",
+      "cam": { "az": 25, "el": 10, "dist": 30, "look": [0, 7.4, 0] },
+      "move": { "barrel": [-2.6, 1, 0], "cap": [-2.6, 1, 0], "refill": [2.4, 1, 0], "ink": [2.4, 1, 0] }, "cut": ["refill"],
+      "label": { "barrel": "Shell", "ink": "Ink", "tip": "Tip" } },
+    { "say": "Now cut the tip in half. The ball sits in a socket, loose enough to roll, too tight to fall out.",
+      "cam": { "az": 12, "el": 8, "dist": 4.2, "look": [0, 0.85, 0] },
+      "cut": ["tip", "feed"], "glow": ["ball"], "label": { "ball": "Ball" } },
+    { "say": "When you write, the paper turns the ball. It picks up ink on top and rolls it onto the page.",
+      "cam": { "az": 6, "el": 10, "dist": 2.9, "look": [0, 0.5, 0] },
+      "turn": { "ball": { "axis": "z", "speed": -260 } },
+      "flow": [{ "color": "blue", "size": 0.03, "count": 22, "speed": 0.45, "points": [[0, 1.2, 0.06], [0.03, 0.75, 0.08], [0.17, 0.5, 0.12], [0.24, 0.3, 0.12], [0.15, 0.11, 0.14], [-0.5, 0.09, 0.14], [-1.4, 0.09, 0.14]] }] },
+    { "say": "Stop writing, and the ball stops too. It plugs the hole like a cork.",
+      "cam": { "az": -8, "el": 8, "dist": 3.2, "look": [0, 0.6, 0] }, "glow": ["ball"] },
+    { "say": "No writing, no rolling, no ink.",
+      "cam": { "az": 35, "el": 14, "dist": 26, "look": [0, 6, 0] }, "reset": true }
+  ]
+}
